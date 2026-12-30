@@ -18,4 +18,7 @@ gcdExtended a b =
 				ns = os - q*s
 				nt = ot - q*t
 			in go (r, nr) (s, ns) (t, nt)
+
+
+lcm' a b = (abs $ a * b) `div` (gcd' a b)
 		

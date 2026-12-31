@@ -1,6 +1,7 @@
 import Data.Char (chr, ord)
 import Data.Maybe (catMaybes)
 import Data.Bits (testBit)
+import Numeric (showHex)
 
 -- very unsafe, I know
 fromHexString :: String -> [Int]
@@ -61,3 +62,13 @@ toBits w x = [if testBit x i then 1 else 0 | i <- [w - 1, w - 2 .. 0]]
 
 toBits6 :: Int -> [Int]
 toBits6 = toBits 6
+
+
+stringToInteger :: String -> Int
+stringToInteger input = 
+	read ("0x" ++ (concat $ map (\x -> showHex (ord x) "") input))
+
+
+integerToString :: Int -> String
+integerToString input = 
+	map chr $ fromHexString $ showHex input ""
